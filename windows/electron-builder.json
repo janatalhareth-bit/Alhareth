@@ -1,0 +1,35 @@
+{
+  "appId": "com.janatalhareth.creativestudio",
+  "productName": "Jannah AI Creative Studio ULTRA",
+  "copyright": "JANAT AL-HARITH CO — Developed by MUSTAFA SAAD @6g.r",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "server.ts",
+    "package.json",
+    ".env.example",
+    "windows/**/*"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "artifactName": "Jannah-Studio-ULTRA-${version}-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Jannah Studio ULTRA"
+  }
+}

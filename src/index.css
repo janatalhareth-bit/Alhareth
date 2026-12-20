@@ -1,0 +1,436 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   JANNAH AI CREATIVE STUDIO — ULTRA LASER & GLASSY SYSTEM
+   Developer: MUSTAFA SAAD @6g.r
+   4 Accent Palettes × Dark (Laser Night) & Light (Crystal Day)
+   ========================================================= */
+
+:root {
+  /* Default Crystal Day (Light) */
+  --studio-bg: #eef3fb;
+  --studio-surface: rgba(255, 255, 255, 0.88);
+  --studio-elevated: rgba(232, 240, 252, 0.92);
+  --studio-border: rgba(15, 23, 42, 0.11);
+  --studio-border-strong: rgba(0, 114, 255, 0.42);
+  --studio-text: #09111f;
+  --studio-muted: #4b5e7a;
+
+  /* Default Laser Cyan Palette */
+  --laser-1: #0072ff;
+  --laser-2: #00c6ff;
+  --laser-3: #00d084;
+  --laser-glow-1: rgba(0, 114, 255, 0.22);
+  --laser-glow-2: rgba(0, 198, 255, 0.2);
+  --laser-glow-3: rgba(0, 208, 132, 0.18);
+
+  /* Compatibility aliases */
+  --studio-blue: var(--laser-1);
+  --studio-blue-glow: var(--laser-glow-1);
+  --studio-emerald: var(--laser-3);
+  --studio-emerald-glow: var(--laser-glow-3);
+  --bg-canvas: var(--studio-bg);
+  --bg-surface: var(--studio-surface);
+  --bg-panel: var(--studio-elevated);
+  --border-hairline: var(--studio-border);
+  --text-primary: var(--studio-text);
+  --text-secondary: #334155;
+  --text-muted: var(--studio-muted);
+  --brand-blue: var(--laser-1);
+  --brand-blue-bright: var(--laser-2);
+  --brand-green: var(--laser-3);
+  --brand-green-bright: #10b981;
+}
+
+/* Dark Laser Obsidian Mode */
+.dark {
+  --studio-bg: #03060f;
+  --studio-surface: rgba(9, 15, 31, 0.8);
+  --studio-elevated: rgba(15, 25, 49, 0.86);
+  --studio-border: rgba(148, 197, 255, 0.16);
+  --studio-border-strong: rgba(0, 212, 255, 0.55);
+  --studio-text: #f8fbff;
+  --studio-muted: #93accf;
+
+  --laser-1: #2563eb;
+  --laser-2: #00e5ff;
+  --laser-3: #10f5a0;
+  --laser-glow-1: rgba(37, 99, 235, 0.34);
+  --laser-glow-2: rgba(0, 229, 255, 0.26);
+  --laser-glow-3: rgba(16, 245, 160, 0.22);
+
+  --text-secondary: #cbd5e1;
+}
+
+/* Palette 2: Emerald & Imperial Gold */
+:root[data-palette="emerald-gold"] {
+  --laser-1: #059669;
+  --laser-2: #f59e0b;
+  --laser-3: #10b981;
+  --laser-glow-1: rgba(5, 150, 105, 0.24);
+  --laser-glow-2: rgba(245, 158, 11, 0.24);
+  --laser-glow-3: rgba(16, 185, 129, 0.2);
+}
+.dark[data-palette="emerald-gold"] {
+  --laser-1: #10f5a0;
+  --laser-2: #fbbf24;
+  --laser-3: #34d399;
+  --studio-border-strong: rgba(251, 191, 36, 0.55);
+  --laser-glow-1: rgba(16, 245, 160, 0.28);
+  --laser-glow-2: rgba(251, 191, 36, 0.28);
+  --laser-glow-3: rgba(52, 211, 153, 0.22);
+}
+
+/* Palette 3: Crimson Fire */
+:root[data-palette="crimson-fire"] {
+  --laser-1: #e11d48;
+  --laser-2: #f97316;
+  --laser-3: #ec4899;
+  --laser-glow-1: rgba(225, 29, 72, 0.24);
+  --laser-glow-2: rgba(249, 115, 22, 0.22);
+  --laser-glow-3: rgba(236, 72, 153, 0.2);
+}
+.dark[data-palette="crimson-fire"] {
+  --laser-1: #ff2e63;
+  --laser-2: #ff9a00;
+  --laser-3: #ff5ca8;
+  --studio-border-strong: rgba(255, 46, 99, 0.58);
+  --laser-glow-1: rgba(255, 46, 99, 0.34);
+  --laser-glow-2: rgba(255, 154, 0, 0.26);
+  --laser-glow-3: rgba(255, 92, 168, 0.24);
+}
+
+/* Palette 4: Violet Ultra Synth */
+:root[data-palette="violet-ultra"] {
+  --laser-1: #7c3aed;
+  --laser-2: #06b6d4;
+  --laser-3: #d946ef;
+  --laser-glow-1: rgba(124, 58, 237, 0.24);
+  --laser-glow-2: rgba(6, 182, 212, 0.22);
+  --laser-glow-3: rgba(217, 70, 239, 0.2);
+}
+.dark[data-palette="violet-ultra"] {
+  --laser-1: #9d4edd;
+  --laser-2: #00f5ff;
+  --laser-3: #ff4fd8;
+  --studio-border-strong: rgba(157, 78, 221, 0.58);
+  --laser-glow-1: rgba(157, 78, 221, 0.36);
+  --laser-glow-2: rgba(0, 245, 255, 0.26);
+  --laser-glow-3: rgba(255, 79, 216, 0.26);
+}
+
+html, body {
+  font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+  background-color: var(--studio-bg);
+  color: var(--studio-text);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  transition: background-color 260ms ease, color 220ms ease;
+}
+
+/* Crystal Day Ambient Background */
+body {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 88% -8%, var(--laser-glow-2), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 8% 105%, var(--laser-glow-3), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 50% 45%, var(--laser-glow-1), transparent 70%);
+  background-attachment: fixed;
+}
+
+/* Dark Laser Grid & Neon Ambient Aura */
+.dark body {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 86% -10%, var(--laser-glow-1), transparent 58%),
+    radial-gradient(ellipse 65% 45% at 10% 108%, var(--laser-glow-3), transparent 58%),
+    radial-gradient(ellipse 50% 35% at 50% 50%, var(--laser-glow-2), transparent 72%),
+    linear-gradient(rgba(148, 197, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 197, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+
+.font-num, .font-mono-tech, .tabular-nums {
+  font-family: 'IBM Plex Mono', 'Cairo', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ultra Glassy Studio Panel with Specular Laser Edge */
+.studio-panel {
+  position: relative;
+  background-color: var(--studio-surface);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--studio-border);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 16px 40px -22px rgba(0, 0, 0, 0.72),
+    0 0 24px -18px var(--laser-glow-2);
+  transition: border-color 220ms ease, box-shadow 240ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease;
+}
+
+:not(.dark) .studio-panel {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 10px 28px -18px rgba(15, 23, 42, 0.16),
+    0 0 22px -18px var(--laser-glow-1);
+}
+
+.studio-panel:hover {
+  border-color: var(--studio-border-strong);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 18px 42px -20px rgba(0, 0, 0, 0.8),
+    0 0 32px -14px var(--laser-glow-2);
+}
+
+:not(.dark) .studio-panel:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 1) inset,
+    0 16px 34px -18px rgba(15, 23, 42, 0.2),
+    0 0 26px -14px var(--laser-glow-1);
+}
+
+.studio-panel-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--studio-border-strong);
+}
+
+/* Broadcast Glass Header / Nav Surface */
+.studio-glass {
+  background: rgba(6, 11, 24, 0.78);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-color: var(--studio-border);
+  box-shadow: 0 8px 30px -20px var(--laser-glow-2);
+}
+
+:not(.dark) .studio-glass {
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 26px -18px rgba(15, 23, 42, 0.14);
+}
+
+/* Laser Sweep Line */
+.laser-line {
+  position: relative;
+  overflow: hidden;
+}
+.laser-line::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--laser-1), var(--laser-2), var(--laser-3), transparent);
+  background-size: 200% 100%;
+  animation: laserSweep 4.2s linear infinite;
+}
+
+/* Glowing Primary Laser Button */
+.btn-laser {
+  background: linear-gradient(120deg, var(--laser-1), var(--laser-2), var(--laser-3));
+  background-size: 200% 200%;
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 8px 24px -10px var(--laser-glow-2), 0 0 18px -6px var(--laser-glow-1);
+  transition: transform 180ms ease, box-shadow 200ms ease, background-position 360ms ease;
+}
+.btn-laser:hover {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -8px var(--laser-glow-2), 0 0 26px -4px var(--laser-glow-3);
+}
+.btn-laser:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Laser Text Gradient */
+.text-laser {
+  background: linear-gradient(90deg, var(--laser-2), var(--laser-3), var(--laser-1));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: laserSweep 6s linear infinite;
+}
+
+/* Glowing active nav pill */
+.nav-laser-active {
+  background: linear-gradient(120deg, var(--laser-glow-1), var(--laser-glow-2));
+  border-color: var(--studio-border-strong) !important;
+  box-shadow: 0 0 18px -8px var(--laser-glow-2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Crisp studio input normalization */
+select option {
+  background-color: #0b1222;
+  color: #f8fafc;
+}
+:not(.dark) select option {
+  background-color: #ffffff;
+  color: #0b1220;
+}
+
+:focus-visible {
+  outline: 2px solid var(--laser-2);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--laser-1), var(--laser-3));
+  border-radius: 9999px;
+  opacity: 0.65;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--laser-2);
+}
+
+/* Studio timeline subtle precision ruler grid */
+.timeline-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 28px;
+}
+
+/* Animations */
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes laserSweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes pulseLaser {
+  0%, 100% { box-shadow: 0 0 0 0 var(--laser-glow-2), 0 0 18px -6px var(--laser-glow-2); }
+  50% { box-shadow: 0 0 0 5px transparent, 0 0 28px -2px var(--laser-glow-3); }
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes tickerMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+.animate-view {
+  animation: viewEnter 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-laser-pulse {
+  animation: pulseLaser 2.6s ease-in-out infinite;
+}
+
+.animate-float-orb {
+  animation: floatOrb 6s ease-in-out infinite;
+}
+
+.animate-ticker {
+  animation: tickerMarquee 22s linear infinite;
+}
+
+/* Studio Cyber Shimmer & Eco-Mode (8GB RAM Ultra Light) */
+.holo-card {
+  position: relative;
+  overflow: hidden;
+}
+.holo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 25%, rgba(255, 255, 255, 0.06) 45%, transparent 65%);
+  background-size: 260% 100%;
+  animation: holoShimmer 7.5s ease-in-out infinite;
+}
+@keyframes holoShimmer {
+  0%, 100% { background-position: 180% 0; }
+  50% { background-position: -80% 0; }
+}
+
+.hud-badge {
+  border: 1px solid var(--studio-border-strong);
+  background: linear-gradient(120deg, var(--laser-glow-1), var(--laser-glow-2));
+  box-shadow: 0 0 18px -10px var(--laser-glow-2);
+}
+
+/* 8GB RAM Economy Mode: disables heavy blur & looping animations immediately */
+html.eco-mode *,
+html.eco-mode *::before,
+html.eco-mode *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 80ms !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.eco-mode .holo-card::before,
+html.eco-mode .laser-line::after {
+  display: none !important;
+}
+html.eco-mode .studio-panel,
+html.eco-mode .studio-glass {
+  background-color: #0b1222 !important;
+}
+html.eco-mode:not(.dark) .studio-panel,
+html.eco-mode:not(.dark) .studio-glass {
+  background-color: #ffffff !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view,
+  .animate-laser-pulse,
+  .animate-float-orb,
+  .animate-ticker,
+  .laser-line::after,
+  .holo-card::before,
+  .text-laser {
+    animation: none !important;
+  }
+}
+
+/* Crisp A4 Print Styles */
+@media print {
+  @page { size: A4; margin: 8mm; }
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .no-print { display: none !important; }
+  .print-sheet, .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  .print-sheet * {
+    color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .print-break-inside-avoid { break-inside: avoid; page-break-inside: avoid; }
+}

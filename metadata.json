@@ -1,0 +1,6 @@
+{
+  "name": "JANNAH AI CREATIVE STUDIO — ULTRA",
+  "description": "استوديو إنتاج إعلامي ومونتاج بالذكاء الاصطناعي لشركة جنة الحارث — المخرج السينمائي، محرر فيديو متعدد المسارات، المونتاج التلقائي، مختبر الصوت العراقي، مصنع المحتوى، عروض الأسعار Pro Max، والنشر الذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
